@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<!-- NU Sudan - News Page -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Events | National University Sudan</title>
+    <meta name="description" content="Stay updated with the latest news, events, and announcements from National University Sudan. Campus life, achievements, and academic updates.">
+    <link rel="canonical" href="https://nu-sudan-redesign.pages.dev/news/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="News & Events | National University Sudan">
+    <meta property="og:description" content="Stay updated with the latest news, events, and announcements from National University Sudan.">
+    <meta property="og:url" content="https://nu-sudan-redesign.pages.dev/news/">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-6);
+        }
+        .news-card {
+            background: var(--surface-1);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--duration-normal) var(--ease-out);
+        }
+        .news-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+        .news-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--surface-2);
+        }
+        .news-card-content {
+            padding: var(--space-5);
+        }
+        .news-card-meta {
+            display: flex;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+        }
+        .news-card-category {
+            font-size: var(--body-xs);
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .news-card-date {
+            font-size: var(--body-xs);
+            color: var(--text-muted);
+        }
+        .news-card-title {
+            font-size: var(--title-lg);
+            font-weight: 600;
+            margin-bottom: var(--space-3);
+            line-height: 1.3;
+        }
+        .news-card-title a {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        .news-card-title a:hover {
+            color: var(--accent);
+        }
+        .news-card-excerpt {
+            font-size: var(--body-sm);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-4);
+        }
+        .news-featured {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        .news-featured .news-card-image {
+            height: 100%;
+            min-height: 400px;
+        }
+        .news-featured .news-card-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: var(--space-8);
+        }
+        .news-featured .news-card-title {
+            font-size: var(--headline-md);
+        }
+        @media (max-width: 768px) {
+            .news-featured {
+                grid-template-columns: 1fr;
+            }
+            .news-featured .news-card-image {
+                min-height: 250px;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+        .event-item {
+            display: flex;
+            gap: var(--space-4);
+            padding: var(--space-4);
+            background: var(--surface-1);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--duration-fast) var(--ease-out);
+        }
+        .event-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .event-date-box {
+            width: 70px;
+            flex-shrink: 0;
+            text-align: center;
+            padding: var(--space-3);
+            background: var(--accent);
+            border-radius: var(--radius-md);
+            color: var(--surface-dark);
+        }
+        .event-day {
+            font-size: var(--headline-lg);
+            font-weight: 700;
+            line-height: 1;
+        }
+        .event-month {
+            font-size: var(--body-xs);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .event-details h3 {
+            font-size: var(--title-lg);
+            margin-bottom: var(--space-1);
+        }
+        .event-details p {
+            font-size: var(--body-sm);
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav solid" id="nav">
+        <div class="nav-inner">
+            <a href="../" class="nav-logo">
+                <div class="logo-container">
+                    <img src="https://nu.edu.sd/wp-content/uploads/2025/07/logo.jpg" alt="National University Sudan">
+                </div>
+            </a>
+
+            <div class="nav-links">
+                <a href="../" class="nav-link">Home</a>
+                <a href="../about/" class="nav-link">About</a>
+                <a href="../faculties/" class="nav-link">Faculties</a>
+                <a href="../research/" class="nav-link">Research</a>
+                <a href="../contact/" class="nav-link">Contact</a>
+            </div>
+
+            <a href="https://nu.edu.sd/e-application/" class="nav-cta">Apply Now</a>
+
+            <button class="nav-mobile-btn" id="menuBtn" aria-label="Menu">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="page-header-inner">
+            <nav class="breadcrumb">
+                <a href="../">Home</a>
+                <span>/</span>
+                <span>News & Events</span>
+            </nav>
+            <h1 class="display-lg page-title">News & Events</h1>
+            <p class="body-lg page-subtitle">Stay updated with the latest happenings at National University Sudan. Campus news, academic achievements, events, and more.</p>
+        </div>
+    </header>
+
+    <!-- Featured News -->
+    <section class="section">
+        <div class="section-inner">
+            <div class="news-grid">
+                <!-- Featured Article -->
+                <article class="news-card news-featured">
+                    <img src="https://nu.edu.sd/wp-content/uploads/2025/08/4.webp" alt="NU Sudan 20th Anniversary" class="news-card-image">
+                    <div class="news-card-content">
+                        <div class="news-card-meta">
+                            <span class="news-card-category">Featured</span>
+                            <span class="news-card-date">January 2025</span>
+                        </div>
+                        <h2 class="news-card-title">
+                            <a href="https://nu.edu.sd/news/">National University Celebrates 20 Years of Academic Excellence</a>
+                        </h2>
+                        <p class="news-card-excerpt">
+                            Two decades of transforming education in Sudan. National University marks its 20th anniversary with celebrations highlighting the achievements of over 11,000 alumni now practicing across three continents. The milestone event brought together students, faculty, alumni, and partners.
+                        </p>
+                        <a href="https://nu.edu.sd/news/" class="card-link">Read Full Story →</a>
+                    </div>
+                </article>
+
+                <!-- Regular News Cards -->
+                <article class="news-card">
+                    <img src="https://nu.edu.sd/wp-content/uploads/2025/08/1.webp" alt="Medical Graduates" class="news-card-image">
+                    <div class="news-card-content">
+                        <div class="news-card-meta">
+                            <span class="news-card-category">Achievements</span>
+                            <span class="news-card-date">December 2024</span>
+                        </div>
+                        <h3 class="news-card-title">
+                            <a href="https://nu.edu.sd/news/">Medical Graduates Excel in International Licensing Exams</a>
+                        </h3>
+                        <p class="news-card-excerpt">
+                            NU Sudan medical graduates continue to demonstrate excellence, with high pass rates on USMLE and PLAB examinations, securing positions in leading hospitals worldwide.
+                        </p>
+                        <a href="https://nu.edu.sd/news/" class="card-link">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://nu.edu.sd/wp-content/uploads/2025/08/2.webp" alt="Research Collaboration" class="news-card-image">
+                    <div class="news-card-content">
+                        <div class="news-card-meta">
+                            <span class="news-card-category">Research</span>
+                            <span class="news-card-date">November 2024</span>
+                        </div>
+                        <h3 class="news-card-title">
+                            <a href="https://nu.edu.sd/news/">New International Research Partnership Announced</a>
+                        </h3>
+                        <p class="news-card-excerpt">
+                            National University establishes research collaboration with leading international institutions to advance medical research and technology innovation.
+                        </p>
+                        <a href="https://nu.edu.sd/news/" class="card-link">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://nu.edu.sd/wp-content/uploads/2025/08/3.webp" alt="Campus Event" class="news-card-image">
+                    <div class="news-card-content">
+                        <div class="news-card-meta">
+                            <span class="news-card-category">Campus Life</span>
+                            <span class="news-card-date">October 2024</span>
+                        </div>
+                        <h3 class="news-card-title">
+                            <a href="https://nu.edu.sd/news/">Annual Science Fair Showcases Student Innovation</a>
+                        </h3>
+                        <p class="news-card-excerpt">
+                            Students from all faculties presented innovative projects at the annual science fair, demonstrating the university's commitment to fostering creativity and research.
+                        </p>
+                        <a href="https://nu.edu.sd/news/" class="card-link">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://nu.edu.sd/wp-content/uploads/2025/08/5.webp" alt="Admissions" class="news-card-image">
+                    <div class="news-card-content">
+                        <div class="news-card-meta">
+                            <span class="news-card-category">Admissions</span>
+                            <span class="news-card-date">September 2024</span>
+                        </div>
+                        <h3 class="news-card-title">
+                            <a href="https://nu.edu.sd/news/">Applications Now Open for 2025-2026 Academic Year</a>
+                        </h3>
+                        <p class="news-card-excerpt">
+                            Prospective students can now apply for admission to National University's 54+ undergraduate and postgraduate programs across 12 faculties.
+                        </p>
+                        <a href="https://nu.edu.sd/e-application/" class="card-link">Apply Now →</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://nu.edu.sd/wp-content/uploads/2025/08/6.webp" alt="Library" class="news-card-image">
+                    <div class="news-card-content">
+                        <div class="news-card-meta">
+                            <span class="news-card-category">Facilities</span>
+                            <span class="news-card-date">August 2024</span>
+                        </div>
+                        <h3 class="news-card-title">
+                            <a href="https://nu.edu.sd/news/">University Library Expands Digital Resources</a>
+                        </h3>
+                        <p class="news-card-excerpt">
+                            Enhanced access to academic databases and e-journals as part of the university's commitment to supporting student and faculty research.
+                        </p>
+                        <a href="https://nu.edu.sd/library/" class="card-link">Visit Library →</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="text-center mt-8">
+                <a href="https://nu.edu.sd/news/" class="btn btn-md btn-outline">View All News</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="section gray">
+        <div class="section-inner">
+            <div class="section-header center">
+                <p class="label section-label">Calendar</p>
+                <h2 class="display-lg section-title">Upcoming Events</h2>
+                <p class="body-lg section-subtitle">Don't miss these important dates and events at National University.</p>
+            </div>
+
+            <div style="max-width: 700px; margin: 0 auto;">
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-date-box">
+                            <div class="event-day">15</div>
+                            <div class="event-month">Feb</div>
+                        </div>
+                        <div class="event-details">
+                            <h3>Open Day for Prospective Students</h3>
+                            <p>Campus Tours, Faculty Presentations, Q&A Sessions</p>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-date-box">
+                            <div class="event-day">28</div>
+                            <div class="event-month">Feb</div>
+                        </div>
+                        <div class="event-details">
+                            <h3>Research Symposium 2025</h3>
+                            <p>Annual presentation of faculty and student research projects</p>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-date-box">
+                            <div class="event-day">10</div>
+                            <div class="event-month">Mar</div>
+                        </div>
+                        <div class="event-details">
+                            <h3>Career Fair</h3>
+                            <p>Meet employers and explore career opportunities</p>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-date-box">
+                            <div class="event-day">25</div>
+                            <div class="event-month">Mar</div>
+                        </div>
+                        <div class="event-details">
+                            <h3>Alumni Reunion</h3>
+                            <p>Annual gathering of NU graduates from all years</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <a href="https://nu.edu.sd/academic-calender/" class="btn btn-md btn-outline">View Full Calendar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section">
+        <div class="section-inner">
+            <div class="grid-2" style="gap: var(--space-8); align-items: center;">
+                <div>
+                    <p class="label text-accent mb-2">Stay Connected</p>
+                    <h2 class="headline-lg mb-4">Subscribe to Our Newsletter</h2>
+                    <p class="body-lg text-secondary mb-4">
+                        Get the latest news, event invitations, and updates delivered directly to your inbox. Stay connected with the National University community.
+                    </p>
+                </div>
+                <div class="card">
+                    <form action="#" method="POST" style="display: flex; flex-direction: column; gap: var(--space-4);">
+                        <div>
+                            <label for="email" class="body-sm" style="display: block; margin-bottom: var(--space-1); font-weight: 500;">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com" class="form-input" style="width: 100%;">
+                        </div>
+                        <button type="submit" class="btn btn-md btn-primary" style="width: 100%;">Subscribe</button>
+                        <p class="body-xs text-muted text-center">We respect your privacy. Unsubscribe at any time.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media -->
+    <section class="section dark">
+        <div class="section-inner text-center">
+            <h2 class="display-md mb-4">Follow Us on Social Media</h2>
+            <p class="body-lg mb-6" style="color: rgba(255,255,255,0.7); max-width: 600px; margin-left: auto; margin-right: auto;">
+                Stay updated with daily posts, student highlights, and behind-the-scenes content.
+            </p>
+            <div style="display: flex; justify-content: center; gap: var(--space-4);">
+                <a href="https://www.facebook.com/nu.edu.sd/" class="btn btn-md btn-ghost" style="display: flex; align-items: center; gap: var(--space-2);">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    Facebook
+                </a>
+                <a href="https://www.youtube.com/@nu.edu.sd" class="btn btn-md btn-ghost" style="display: flex; align-items: center; gap: var(--space-2);">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    YouTube
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="https://nu.edu.sd/wp-content/uploads/2025/07/logo.jpg" alt="National University Sudan">
+                    </div>
+                    <p>Better Education for Better World. Since 2005, preparing graduates who practice medicine and lead industries across three continents.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/nu.edu.sd/" aria-label="Facebook">
+                            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@nu.edu.sd" aria-label="YouTube">
+                            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about/">About Us</a></li>
+                        <li><a href="../admissions/">Admissions</a></li>
+                        <li><a href="https://nu.edu.sd/alumni/">Alumni</a></li>
+                        <li><a href="https://nu.edu.sd/library/">Library</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Faculties</h4>
+                    <ul>
+                        <li><a href="../faculties/medicine.html">Medicine</a></li>
+                        <li><a href="../faculties/dentistry.html">Dentistry</a></li>
+                        <li><a href="../faculties/pharmacy.html">Pharmacy</a></li>
+                        <li><a href="../faculties/">All Faculties</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+249155772782">+249 155 772 782</a></li>
+                        <li><a href="mailto:info@nu.edu.sd">info@nu.edu.sd</a></li>
+                        <li>AlRaqi District</li>
+                        <li>Khartoum, Sudan</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2025 National University Sudan. All rights reserved.</span>
+                <span>AlRaqi District, Khartoum State, Sudan</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.pageYOffset > 50);
+        });
+    </script>
+</body>
+</html>
